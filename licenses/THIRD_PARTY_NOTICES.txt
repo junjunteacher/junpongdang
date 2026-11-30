@@ -1,0 +1,48 @@
+이 프로그램(준퐁당 / JunPongdang)의 라이선스와 함께 쓴 오픈소스
+=====================================================================
+
+[이 프로그램]
+준퐁당 © 2026 junjunT (caoo1234@gmail.com) — made by junjunT
+GNU Affero General Public License v3.0(AGPL-3.0)으로 무료 배포합니다. 전문: LICENSE.txt
+- 원작: Plopp © 2026 이수훈 (akazhoon@gmail.com), AGPL-3.0, https://plopp-sh.vercel.app
+  준퐁당은 Plopp을 바탕으로 이름·아이콘·화면을 바꾸고 PDF 합치기, ZIP 묶기·풀기, 클립보드 그림 저장, 영상 받기,
+  최근 결과, 크림 테마 등을 더한 파생 저작물입니다. 원작의 저작권 표시와 라이선스를 그대로 유지합니다.
+- 소스 코드: 설치 폴더의 app\dropconvert 폴더에 파이썬 소스가 그대로 들어 있습니다.
+- 이 프로그램을 고쳐서 다른 사람에게 배포하면, 고친 소스도 AGPL-3.0으로 공개해야 합니다.
+- 이 프로그램은 어떠한 보증도 없이 제공됩니다(AGPL-3.0 제15·16조).
+
+[함께 쓴 오픈소스] 이름 — 라이선스 — 하는 일 — 출처
+- Python 3.12 — PSF License — 실행 환경 — https://www.python.org
+- PySide6 / Qt 6 / Shiboken6 — LGPL-3.0 — 화면(창·메뉴) — https://www.qt.io/qt-for-python
+- Qt Multimedia, FFmpeg — LGPL-3.0 / LGPL-2.1+ — 화면 녹화 — https://ffmpeg.org (FFmpeg-NOTICE.txt)
+- PyMuPDF / MuPDF — AGPL-3.0 — PDF 변환·편집 — https://github.com/pymupdf/PyMuPDF
+- Pillow — MIT-CMU(HPND) — 이미지 변환 — https://python-pillow.org
+- pi-heif / libheif / libde265 — BSD-3-Clause / LGPL-3.0 — 아이폰 사진(HEIC) 읽기 — https://github.com/bigcat88/pillow_heif
+- NumPy — BSD-3-Clause — 이미지 계산 — https://numpy.org
+- pynput — LGPL-3.0 — 드래그·단축키 감지 — https://github.com/moses-palmer/pynput
+- pywin32 — PSF License — Windows 기능(COM 등) — https://github.com/mhammond/pywin32
+- six — MIT — pynput이 사용 — https://github.com/benjaminp/six
+- soundcard / cffi / pycparser — BSD-3-Clause / MIT-0 / BSD-3-Clause — 화면 녹화의 컴퓨터 소리·마이크 — https://github.com/bastibe/SoundCard
+- pywinrt (winrt-runtime, winrt-Windows.*) / typing_extensions — MIT / PSF-2.0 — 영상 자르기·붙이기(Windows 기본 영상 편집 연결) — https://github.com/pywinrt/pywinrt
+- rhwp — MIT (© 2025-2026 Edward Kim) — HWP 문서 읽기 — https://github.com/edwardkim/rhwp
+[영상 받기 부품] 준퐁당에 들어 있지 않고, 영상 받기를 처음 쓸 때 사용자 폴더(%LOCALAPPDATA%\JunPongdang\engine)에
+내려받아 별도 프로그램으로 실행합니다(준퐁당 코드와 합쳐지지 않음).
+- yt-dlp — Unlicense(퍼블릭 도메인) — 영상 받기 — https://github.com/yt-dlp/yt-dlp
+- Deno — MIT — 유튜브 영상 주소 해독(yt-dlp가 사용) — https://github.com/denoland/deno
+- FFmpeg(yt-dlp/FFmpeg-Builds의 win64 gpl-shared 빌드) — GPL-3.0 — 영상·소리 합치기, MP3 변환
+  — https://github.com/yt-dlp/FFmpeg-Builds (소스: https://ffmpeg.org/download.html)
+- Microsoft Visual C++ 런타임 — Microsoft 재배포 허용 파일 — 실행에 필요한 DLL
+- 한글 자동화 보안 모듈(FilePathCheckerModuleExample.dll) — 출처: 한글과컴퓨터(사용자용 배포 모듈) — 한글 자동화 파일 접근 승인 — https://developer.hancom.com
+
+[글꼴·아이콘]
+- Pretendard — SIL Open Font License 1.1 — OFL-Pretendard.txt
+- 아이콘 — 직접 그린 선 아이콘(일부는 Lucide, ISC License: https://lucide.dev/license)
+
+[라이선스 전문]
+- LICENSE.txt / agpl-3.0.txt: GNU AGPL v3.0
+- lgpl-3.0.txt, gpl-3.0.txt: GNU LGPL v3.0(GPL v3.0을 함께 참조)
+- lgpl-2.1.txt: GNU LGPL v2.1(FFmpeg)
+- packages 폴더: 각 패키지에 들어 있던 라이선스 파일 원본
+
+LGPL 부품(Qt·FFmpeg·pynput·libheif 등)은 수정하지 않은 별도 파일로 들어 있어,
+받은 사람이 같은 이름의 다른 버전으로 바꿔 쓸 수 있습니다.

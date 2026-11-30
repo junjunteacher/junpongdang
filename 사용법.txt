@@ -1,0 +1,81 @@
+준퐁당 사용법 (made by junjunT)
+==============================
+
+[설치]
+  1. 내려받은 zip을 오른쪽 클릭 > [압축 풀기]로 먼저 풉니다.
+     (zip 안에서 바로 실행하면 "python312.dll을 찾을 수 없습니다" 오류가 납니다.)
+  2. 풀린 JunPongdang 폴더 안의 JunPongdang.exe를 두 번 클릭합니다.
+  3. 언어(한국어 / ENGLISH)를 고르고 [설치]를 누르면 끝입니다. 그 뒤에는 zip과 푼 폴더를 지워도 됩니다.
+    - 관리자 권한이 필요 없습니다(내 사용자 폴더 %LOCALAPPDATA%\Programs\JunPongdang 에 설치).
+    - 시작 메뉴·바탕화면에 '준퐁당' 바로가기가 생기고, Windows를 켤 때 자동으로 실행됩니다(설정에서 끌 수 있음).
+    - 업데이트: 새 zip으로 같은 방법으로 실행하면 설정은 그대로 두고 새 판으로 바뀝니다.
+    - 제거: 설정 > 앱 > 설치된 앱 > 준퐁당 > 제거
+
+  * JunPongdang.exe는 Python 재단이 서명한 실행 파일(이름만 바꾼 pythonw.exe)이라 파이썬 아이콘이 보입니다.
+    설치 뒤 만들어지는 바로가기는 준퐁당 아이콘(파란 물방울)을 씁니다.
+  * 원작 Plopp이 설치돼 있으면 드래그 중 Q 메뉴가 두 개 뜹니다. Plopp을 제거하거나,
+    한쪽의 '변환 메뉴 여는 방법'(설정)을 Ctrl+Shift / Alt로 바꿔 주세요.
+
+[파일 변환]
+  1. 탐색기나 바탕화면에서 파일을 끌기 시작합니다.
+  2. 끌고 있는 동안 Q를 누르면 커서 아래에 둥근 변환 메뉴가 열립니다.
+  3. 마우스를 뗀 채로 원하는 칸까지 옮겨 놓습니다. 칸에 닿으면 불이 들어옵니다.
+     - 변환: PDF · Image · HWP · Word · Excel · PPT · Text
+     - PDF 칸에 PDF를 두 개 이상 놓으면 한 파일로 합쳐집니다(PDF+이미지를 섞어 놓으면 '따로 / 합치기'를 묻습니다)
+     - Zip: 어떤 파일·폴더든 ZIP 하나로 묶기 / ZIP을 폴더로 풀기(한글 파일 이름이 깨진 ZIP도 바르게 풉니다)
+     - Edit: PDF는 PDF 편집기로, 영상은 자르기·붙이기 편집기로
+     - Size: 용량 줄이기(가장 작게 / 균형 / 고화질)
+     - 노란 점 세 개가 있는 칸은 놓은 뒤 한 번 더 고릅니다
+     - 가운데 원에 놓으면 취소
+  4. 원본은 그대로 두고, 옆에 "이름_converted" 같은 새 파일이 생깁니다.
+
+[시작 창]
+  바탕화면 아이콘이나 트레이 아이콘을 누르면 "무엇을 할까요?" 창이 열립니다.
+  PDF 보기·편집 / 영상 자르기·붙이기 / 영상 받기 / 화면 녹화 / 화면 캡처 / 클립보드 그림 저장 / 변환 메뉴 열기 / 설정,
+  그리고 방금 만든 파일을 바로 여는 '최근 결과' 목록이 있습니다.
+
+[영상 받기 (1.1 새 기능)]
+  유튜브 · 스레드 · 인스타그램 · 페이스북 · 틱톡 영상을 MP4나 MP3로 저장합니다.
+  1. 트레이 메뉴 > '영상 받기' 또는 시작 창의 [영상 받기]를 누릅니다.
+     (주소를 복사해 둔 채로 열면 자동으로 들어갑니다. 브라우저 주소창의 주소를 창으로 끌어다 놓아도 됩니다.)
+  2. 형식을 고릅니다: MP4 1080p(PPT·한글에서 잘 열림) / 720p / 최고 화질(4K) / MP3 / M4A
+  3. [받기]를 누릅니다. 여러 주소를 한 줄에 하나씩 넣으면 차례로 받습니다.
+  4. 다 받으면 [폴더]로 위치를 열거나 [자르기]로 영상 자르기 창에 바로 넘깁니다.
+  * 처음 한 번 부품(yt-dlp · Deno · FFmpeg, 약 150MB)을 자동으로 내려받습니다.
+    위치: %LOCALAPPDATA%\JunPongdang\engine (준퐁당을 지우면 이 폴더도 지워도 됩니다)
+  * 유튜브가 갑자기 안 받아지면: [고급] > [엔진 업데이트]
+  * 학교망에서 '인증서' 오류가 나면: [고급] > '인증서 오류 무시'를 켭니다.
+  * 비공개 계정·연령 제한 영상: [고급] > 로그인한 브라우저(파이어폭스 권장)를 고르고, 그 브라우저를 닫은 뒤 받습니다.
+  * 스레드는 공개 글의 영상만 받을 수 있습니다(사진만 있는 글·로그인해야 보이는 글은 안 됩니다).
+  * 망분리(업무망) PC에서는 인터넷이 막혀 있어 받을 수 없습니다.
+  ※ 본인 저작물·허락받은 자료·수업 목적(저작권법 제25조) 범위에서만 쓰세요.
+    유튜브 약관은 유튜브 프리미엄 저장 외의 다운로드를 허용하지 않습니다.
+
+[화면 캡처 · 녹화 · 클립보드 그림 저장]
+  * 캡처: Alt + ` (Esc 아래 키). 영역을 끌면 바로 클립보드에 복사되고, [저장]을 누르면 PNG로 저장됩니다.
+  * 녹화: Alt + Shift + `. 영역을 고르거나 클릭하면 전체 화면. 검은 막대의 [정지]로 끝냅니다.
+  * 클립보드 그림 저장: 카카오톡·웹에서 복사한 그림이나 Win+Shift+S로 찍은 화면을
+    트레이 메뉴 > '클립보드 그림을 파일로 저장'(또는 시작 창 버튼)으로 캡처 폴더에 PNG로 저장합니다.
+  * 취소: Esc 또는 오른쪽 클릭
+
+[더 보기]
+  * 테마(블랙 / 화이트 / 크림)와 언어(한국어 / ENGLISH)는 트레이 아이콘 > 설정에서 바꿉니다.
+  * 변환 메뉴의 칸 배치(열 자리)도 설정에서 끌어서 바꿀 수 있습니다.
+  * Word·Excel·PowerPoint 변환에는 Microsoft Office가 설치돼 있어야 합니다. HWP → PDF는 한컴 없이도 됩니다.
+
+made by junjunT (caoo1234@gmail.com) · GitHub junjunteacher
+© 2026 junjunT · AGPL-3.0 무료 배포
+원작: Plopp © 2026 이수훈 (akazhoon@gmail.com, https://plopp-sh.vercel.app) · AGPL-3.0
+오픈소스 출처: licenses\THIRD_PARTY_NOTICES.txt (설정 > 오픈소스 라이선스)
+
+
+How to use JunPongdang (English)
+================================
+  Install: extract the zip first, run JunPongdang.exe in the extracted folder, pick a language, press [Install].
+  Convert: start dragging a file in Explorer, press Q while dragging, drop on a slot
+           (PDF · Image · HWP · Word · Excel · PPT · Text · Zip · Edit · Size).
+           Drop two or more PDFs on the PDF slot to merge them into one file.
+           Zip packs any files/folders into one ZIP or unpacks a ZIP into a folder.
+  Screenshot: Alt + `   Recording: Alt + Shift + `   Clipboard image → PNG: tray menu or home window.
+  Theme (Black / White / Cream) and language: tray icon > Settings.
+  Based on Plopp by Suhoon Lee (AGPL-3.0). © 2026 junjunT · AGPL-3.0, free.

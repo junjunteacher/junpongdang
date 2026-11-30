@@ -1,0 +1,22 @@
+"""설치·제거 창(ui/setup_dialog.py)."""
+EN = {
+    "업데이트": "Update",
+    "설치": "Install",
+    "버전": "Version",
+    "무료": "Free",
+    "이미 설치된 프로그램을 새 판으로 바꿉니다. 설정은 그대로 남습니다.": "Replaces the installed program with the new version. Your settings stay.",
+    "이 PC의 내 사용자 폴더에 설치합니다(관리자 권한 필요 없음).": "Installs into your user folder on this PC (no admin rights needed).",
+    "실행 중인 프로그램은 잠시 닫힙니다.": "The running program will close for a moment.",
+    "바탕화면에 바로가기 만들기": "Create a desktop shortcut",
+    "Windows를 켤 때 자동으로 실행": "Start automatically with Windows",
+    "취소": "Cancel",
+    "설치하지 못했습니다.": "Could not install.",
+    "업데이트를 마쳤습니다.": "Update complete.",
+    "설치를 마쳤습니다.": "Installation complete.",
+    "{app}을 실행했습니다(작업 표시줄 트레이).": "{app} is now running (in the taskbar tray).",
+    "내려받은 압축 파일과 푼 폴더는 이제 지워도 됩니다.": "You can now delete the downloaded zip and the unzipped folder.",
+    "다만 다음은 하지 못했습니다:": "However, these could not be done:",
+    "제거": "Uninstall",
+    "{app}을 이 PC에서 제거할까요?\n설정도 함께 지웁니다(만든 결과 파일·캡처는 그대로 남습니다).": "Remove {app} from this PC?\nYour settings will be deleted too (converted files and screenshots stay).",
+    "{app}을 제거했습니다.": "{app} has been removed.",
+}

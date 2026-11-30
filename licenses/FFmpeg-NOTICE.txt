@@ -1,0 +1,14 @@
+이 프로그램의 화면 녹화 기능은 FFmpeg 라이브러리를 사용합니다.
+
+FFmpeg (avcodec, avformat, avutil, swresample, swscale)
+- 라이선스: GNU Lesser General Public License(LGPL) 2.1 이상
+- 이 라이브러리는 The Qt Company가 PySide6(Qt 멀티미디어)와 함께 LGPL로 빌드해 배포한 것을
+  수정하지 않고 그대로 사용합니다(runtime\Lib\site-packages\PySide6 폴더의 av*.dll, sw*.dll).
+- FFmpeg 소스: https://ffmpeg.org/download.html
+- Qt의 FFmpeg 빌드 정보: https://doc.qt.io/qt-6/qtmultimedia-attribution-ffmpeg.html
+- LGPL 2.1 전문: https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
+
+동영상 압축(H.264)은 Windows에 들어 있는 인코더(Media Foundation)를 사용합니다.
+
+This program uses FFmpeg libraries licensed under the LGPL v2.1 or later,
+as built and distributed unmodified by The Qt Company with PySide6 (Qt Multimedia).

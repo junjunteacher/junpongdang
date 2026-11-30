@@ -1,0 +1,39 @@
+JunPongdang — How to use (made by junjunT)
+==========================================
+
+[Install]
+  1. Right-click the downloaded zip > Extract All first.
+     (Running it inside the zip shows "python312.dll not found".)
+  2. Double-click JunPongdang.exe in the extracted JunPongdang folder.
+  3. Choose a language and press [Install]. You can delete the zip and folder afterwards.
+    - No admin rights needed (installs to %LOCALAPPDATA%\Programs\JunPongdang).
+    - Update: run a newer zip the same way. Your settings are kept.
+    - Remove: Settings > Apps > Installed apps > 준퐁당 > Uninstall
+
+[Convert files]
+  Start dragging a file, press Q while dragging, and drop it on a slot of the round menu:
+  PDF · Image · HWP · Word · Excel · PPT · Text · Zip · Edit · Size. Drop on the center to cancel.
+
+[Home window]
+  Click the tray icon: PDF view/edit, video trim/join, video download, screen recording,
+  screenshot, clipboard image to PNG, settings, and recent results.
+
+[Video download (new in 1.1)]
+  Saves YouTube · Threads · Instagram · Facebook · TikTok videos as MP4 or MP3.
+  1. Tray menu > Video download (or the home window button). A link already in the clipboard is filled in.
+  2. Pick a format: MP4 1080p / 720p / Best (up to 4K) / MP3 / M4A, then press [Download].
+  3. When finished, use [Folder] or [Trim] (opens the video editor).
+  * The first time, components (yt-dlp, Deno, FFmpeg, about 150 MB) are downloaded to
+    %LOCALAPPDATA%\JunPongdang\engine.
+  * If YouTube stops working: Advanced > Update engine.
+  * Certificate errors on a school network: Advanced > Ignore certificate errors.
+  * Private / age-restricted videos: Advanced > choose a signed-in browser (Firefox works best) and close it first.
+  * Threads: only videos in public posts.
+  Use only your own content, content you have permission for, or within classroom fair use.
+  YouTube's Terms of Service do not allow downloading except via YouTube Premium.
+
+[Screenshot / recording]
+  Screenshot: Alt + `   Recording: Alt + Shift + `   Cancel: Esc or right-click
+
+made by junjunT (caoo1234@gmail.com) · GitHub junjunteacher
+© 2026 junjunT · AGPL-3.0 free software (based on Plopp © 2026 Suhoon Lee, AGPL-3.0)
