@@ -15,7 +15,7 @@ JunPongdang — How to use (made by junjunT)
   PDF · Image · HWP · Word · Excel · PPT · Text · Zip · Edit · Size. Drop on the center to cancel.
 
 [Home window]
-  Click the tray icon: PDF view/edit, video trim/join, video download, video shrinking, screen recording,
+  Click the tray icon: PDF view/edit, video trim/join, HWP editor, video download, video shrinking, screen recording,
   screenshot, clipboard image to PNG, settings, and recent results.
 
 [Video download (new in 1.1)]
@@ -31,6 +31,12 @@ JunPongdang — How to use (made by junjunT)
   * Threads: only videos in public posts.
   Use only your own content, content you have permission for, or within classroom fair use.
   YouTube's Terms of Service do not allow downloading except via YouTube Premium.
+
+[HWP editor (new in 1.3)] — requires Hancom Office Hangul
+  Home window > HWP editor (or the HWP choice of the Edit slot in the Q menu).
+  Merge several HWP/HWPX files in order · split by page ranges / every page / every N pages ·
+  remove or keep selected pages (with page previews) · replace words in many documents at once.
+  Results are saved next to the originals (name_merged, name_p1-3, name_바꿈).
 
 [Shrink video (new in 1.2)]
   Makes videos smaller while keeping them looking the same (e.g. a 200 MB phone video → 70–100 MB).

@@ -135,6 +135,7 @@ class TrayApp(QObject):
         self.video_editor = None  # 영상 자르기·붙이기 창(열 때 만들고 닫으면 지운다)
         self.home = None  # 시작 창(무엇을 할까요?)
         self.compressor = None  # 영상 용량 줄이기 창(1.2)
+        self.hwp_editor = None  # 한글 문서 편집 창(1.3)
         self.downloader = None  # 영상 받기 창(처음 열 때 만든다. 닫아도 받는 중이면 숨겨 두고 계속 받는다)
         self._ipc = QLocalServer(self)  # 두 번째 실행이 넘겨준 PDF 경로를 받는다
         QLocalServer.removeServer(IPC_NAME)
@@ -239,6 +240,7 @@ class TrayApp(QObject):
         menu.addAction(menu_icon("clipboard"), tr("클립보드 그림을 파일로 저장"), self.save_clipboard_image)
         menu.addAction(menu_icon("download"), tr("영상 받기 (유튜브·스레드)"), self.open_downloader)
         menu.addAction(menu_icon("fmt-compress_balanced"), tr("영상 용량 줄이기"), lambda: self.open_video_compressor())
+        menu.addAction(menu_icon("fmt-hangul"), tr("한글 문서 편집 (합치기·나누기·바꾸기)"), lambda: self.open_hwp_editor())
         menu.addSeparator()
         menu.addAction(menu_icon("fmt-pdf"), tr("PDF 보기·편집"), lambda: self.open_editor())
         menu.addAction(menu_icon("scissors"), tr("영상 자르기·붙이기"), lambda: self.open_video_editor([]))
@@ -322,6 +324,9 @@ class TrayApp(QObject):
             return
         if action == "edit_video":  # 영상 자르기·붙이기 창으로
             self.open_video_editor([Path(p) for p in paths])
+            return
+        if action in ("edit_hwp", "merge_hwp"):  # 한글 문서 편집 창으로(1.3)
+            self.open_hwp_editor([Path(p) for p in paths], "merge" if action == "merge_hwp" else None)
             return
         if action.startswith("compress_"):  # 영상은 '영상 용량 줄이기' 창으로, 나머지는 평소처럼
             from .converter.video_edit import is_video
@@ -529,6 +534,7 @@ class TrayApp(QObject):
             self.home.menu_requested.connect(self.overlay.show_pinned)
             self.home.download_requested.connect(self.open_downloader)
             self.home.compress_requested.connect(lambda: self.open_video_compressor())
+            self.home.hwp_requested.connect(lambda: self.open_hwp_editor())
         self.home.show_front()
 
     # ---- 영상 받기(준퐁당 1.1): 유튜브·스레드·인스타그램·페이스북 → MP4·MP3 (ui/download_window.py) ----
@@ -556,6 +562,27 @@ class TrayApp(QObject):
         if paths:
             self.compressor.add_files(paths)
         self.compressor.show_front()
+
+    # ---- 한글 문서 편집(준퐁당 1.3): ui/hwp_editor.py ----
+    def open_hwp_editor(self, paths: list[Path] | None = None, tab: str | None = None) -> None:
+        from .ui.hwp_editor import HwpEditorWindow
+
+        if self.hwp_editor is None:
+            self.hwp_editor = HwpEditorWindow(self.settings)
+            self.hwp_editor.produced.connect(self._on_hwp_produced)
+        if tab:
+            self.hwp_editor.show_tab(tab)
+        elif paths:
+            self.hwp_editor.show_tab("merge" if len(paths) > 1 else "split")
+        if paths:
+            self.hwp_editor.add_paths(paths)
+        self.hwp_editor.show_front()
+
+    def _on_hwp_produced(self, paths: list) -> None:
+        files = [Path(p) for p in paths if p]
+        if files:
+            self._last_output = files[0]
+            self._remember(*files)
 
     def _on_compressed(self, paths: list) -> None:
         files = [Path(p) for p in paths if p]

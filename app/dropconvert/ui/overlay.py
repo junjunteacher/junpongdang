@@ -40,13 +40,14 @@ FORMAT_GROUPS = [
     Group("image", "Image", "JPG · PNG · WEBP · BMP", (
         ("to_jpg", "JPG"), ("to_png", "PNG"), ("to_webp", "WEBP"), ("to_bmp", "BMP"),
         ("to_long_png", "Long PNG"), ("to_long_jpg", "Long JPG"))),
-    Group("hangul", "HWP", "HWP · HWPX", (("to_hwp", "HWP"), ("to_hwpx", "HWPX"))),
+    Group("hangul", "HWP", "HWP · HWPX · Merge", (("to_hwp", "HWP"), ("to_hwpx", "HWPX"), ("merge_hwp", "Merge"))),
     Group("word", "Word", "Convert to DOCX", (("to_docx", "DOCX"),)),
     Group("excel", "Excel", "Tables to XLSX", (("to_xlsx", "XLSX"),)),
     Group("ppt", "PPT", "Pages to slides", (("to_pptx", "PPTX"),)),
     Group("text", "Text", "TXT · HTML", (("to_txt", "TXT"), ("to_html", "HTML"))),
     Group("zip", "Zip", "Pack into ZIP · Unpack ZIP", (("zip_pack", "Pack"), ("zip_unpack", "Unpack"))),
-    Group("edit", "Edit", "PDF editor · Video cut & join", (("edit_pdf", "PDF"), ("edit_video", "Video"))),
+    Group("edit", "Edit", "PDF editor · HWP editor · Video cut & join",
+          (("edit_pdf", "PDF"), ("edit_hwp", "HWP"), ("edit_video", "Video"))),
 ]
 COMPRESS_GROUP = Group("compress", "Size", "Make files smaller", (
     ("compress_max", "Smallest"), ("compress_balanced", "Balanced"), ("compress_high", "High quality")))
@@ -59,6 +60,7 @@ NOTES = {
     "edit_video": "cut & join", "compress_max": "smallest file", "compress_balanced": "recommended",
     "compress_high": "barely smaller", "merge_pdf": "into one file", "to_pdf": "each file",
     "zip_pack": "one ZIP file", "zip_unpack": "into a folder",
+    "merge_hwp": "into one file", "edit_hwp": "merge · split · replace",
 }
 TAB_CONVERT = "Convert to"
 TAB_SIZE = "File size"
@@ -74,7 +76,7 @@ TAB_KO = {
     "plain text": "글자만", "web page": "웹 문서", "view & edit pages": "보기·편집", "cut & join": "자르기·붙이기",
     "smallest file": "가장 작은 파일", "recommended": "추천", "barely smaller": "화질 거의 그대로",
     "Merge": "합치기", "into one file": "한 파일로", "each file": "파일마다 따로", "Pack": "묶기", "Unpack": "풀기",
-    "one ZIP file": "ZIP 한 개로", "into a folder": "폴더로",
+    "one ZIP file": "ZIP 한 개로", "into a folder": "폴더로", "merge · split · replace": "합치기·나누기·바꾸기",
 }
 
 
@@ -194,7 +196,7 @@ def available_actions(group: Group, paths: list[Path]) -> list[tuple[str, str]]:
         return list(group.choices)
     found = [(a, label) for a, label in group.choices if any(can_apply(a, p) for p in paths)]
     if len(paths) < 2:  # 합치기는 둘 이상일 때만
-        found = [(a, label) for a, label in found if a != "merge_pdf"]
+        found = [(a, label) for a, label in found if a not in ("merge_pdf", "merge_hwp")]
     return found
 
 

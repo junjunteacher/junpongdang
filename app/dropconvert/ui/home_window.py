@@ -41,6 +41,7 @@ class HomeWindow(QWidget):
     recent_requested = Signal(str)   # 최근 결과 경로
     download_requested = Signal()    # 영상 받기(준퐁당 1.1)
     compress_requested = Signal()    # 영상 용량 줄이기(준퐁당 1.2)
+    hwp_requested = Signal()         # 한글 문서 편집(준퐁당 1.3)
 
     RECENT_SHOWN = 5
 
@@ -100,6 +101,7 @@ class HomeWindow(QWidget):
         big = QHBoxLayout()
         big.setSpacing(16)
         big.addWidget(self._big("fmt-pdf", tr("PDF 보기·편집"), tr("쪽 돌리기·지우기·순서 바꾸기"), self.pdf_requested))
+        big.addWidget(self._big("fmt-hangul", tr("한글 문서 편집"), tr("합치기·나누기·일괄 바꾸기"), self.hwp_requested))
         big.addWidget(self._big("scissors", tr("영상 자르기·붙이기"), tr("필요한 부분만 남기고 이어 붙이기"),
                                 self.video_requested))
         root.addLayout(big)

@@ -67,6 +67,9 @@ ACCEPTS: dict[str, set[str]] = {
     "to_long_png": set(DOCUMENT_KINDS),
     "to_long_jpg": set(DOCUMENT_KINDS),
     "to_hwp": {PDF, HWP, WORD},
+    # 한글 문서 편집 창(준퐁당 1.3)으로 여는 동작: 합치기(둘 이상일 때만, overlay.available_actions), 편집
+    "merge_hwp": {HWP},
+    "edit_hwp": {HWP},
     "to_hwpx": {PDF, HWP, WORD},
     "to_docx": {PDF, HWP},
     "to_xlsx": {PDF, HWP, WORD, PPT},
