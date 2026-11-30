@@ -1,0 +1,80 @@
+"""영상 용량 줄이기(준퐁당 1.2) 글자: ui/compress_window.py, converter/video_compress.py."""
+EN = {
+    "영상 용량 줄이기": "Shrink video",
+    "영상 용량 줄이기 완료": "Video shrunk",
+    "화질은 지키고 용량만": "Smaller file, same look",
+    "유튜브·스레드 → MP4·MP3": "YouTube·Threads → MP4·MP3",
+    "고화질": "High quality",
+    "균형 (추천)": "Balanced (recommended)",
+    "가장 작게": "Smallest",
+    "목표 용량": "Target size",
+    "이하로": "or less",
+    "눈으로 차이가 거의 없게. 원본이 큰 영상(휴대폰·화면 녹화)일수록 많이 줄어듭니다.":
+        "Almost no visible difference. Large originals (phone, screen recordings) shrink the most.",
+    "대부분의 수업 영상에 알맞습니다. 보통 원본의 30~60% 크기가 됩니다.": "Good for most class videos. Usually 30–60% of the original size.",
+    "메신저·과제 제출처럼 용량이 중요할 때. 화질이 조금 낮아질 수 있습니다.": "When size matters (messengers, uploads). Quality may drop a little.",
+    "정한 용량 안에 맞춥니다(두 번 읽어 압축하므로 조금 더 걸립니다). 너무 작게 정하면 해상도를 낮춥니다.":
+        "Fits the size you set (two-pass, takes a bit longer). Very small targets lower the resolution.",
+    "원본 크기 그대로": "Keep resolution",
+    "1080p로 줄이기": "Down to 1080p",
+    "720p로 줄이기": "Down to 720p",
+    "480p로 줄이기": "Down to 480p",
+    "H.264 MP4 (어디서나 재생)": "H.264 MP4 (plays everywhere)",
+    "H.265 MP4 (더 작게, 오래된 PC는 재생 안 될 수 있음)": "H.265 MP4 (smaller; older PCs may not play it)",
+    "소리 그대로": "Keep audio",
+    "소리 빼기": "Remove audio",
+    "그래픽 카드로 빠르게 (같은 용량에서 화질은 조금 낮음, 없으면 일반 방식)":
+        "Faster with graphics card (slightly lower quality at the same size; falls back if unavailable)",
+    "줄이기": "Shrink",
+    "영상 목록": "Videos",
+    "{n}개 · {size}": "{n} · {size}",
+    "줄일 영상을 이 창에 끌어다 놓거나 [영상 추가]를 누르세요.\n변환 메뉴(Q)의 Size 칸에 영상을 놓아도 이 창이 열립니다.":
+        "Drag videos here or press [Add video].\nDropping a video on the Size slot of the Q menu opens this window too.",
+    "결과는 원본 옆에 '이름_small.mp4'로 저장되고 원본은 그대로입니다. 이미 잘 압축된 영상은 더 줄이지 않고 원본을 그대로 둡니다.":
+        "Results are saved next to the original as 'name_small.mp4'; the original is untouched. "
+        "Already well-compressed videos are left as they are.",
+    "영상을 줄이려면 FFmpeg 부품(약 {mb}MB)이 한 번 필요합니다. [줄이기]를 누르면 자동으로 설치합니다.":
+        "Shrinking videos needs the FFmpeg component once (about {mb} MB). It installs automatically when you press [Shrink].",
+    "부품을 설치한 뒤 다시 [줄이기]를 눌러 주세요.": "Install the component, then press [Shrink] again.",
+    "{size} · 정보 읽는 중…": "{size} · reading info…",
+    "{size} · 부품 설치 뒤 정보를 읽습니다": "{size} · info after installing the component",
+    "줄일 영상 고르기": "Choose videos to shrink",
+    "차례를 기다리는 중": "Waiting",
+    "준비하는 중…": "Preparing…",
+    "비교": "Compare",
+    "빼기": "Remove",
+    "{before} → {after} · {pct}% 줄어듦": "{before} → {after} · {pct}% smaller",
+    "{before} → {after} ({pct}% 줄어듦)": "{before} → {after} ({pct}% smaller)",
+    "화질 {s}점": "quality {s}",
+    "화질 점수 {s}점 (100점 = 원본과 같음, 95점 이상이면 보통 차이를 못 느낍니다)":
+        "Quality score {s} (100 = identical; above 95 is usually indistinguishable)",
+    "화질 비교": "Compare quality",
+    "원본": "Original",
+    "줄인 영상": "Shrunk",
+    "앞 장면": "Previous",
+    "다음 장면": "Next",
+    "비교할 장면이 없습니다.": "No scenes to compare.",
+    "그림을 크게 보려면 창을 키우세요. 글자·얼굴·움직임이 많은 장면을 눈여겨보세요.":
+        "Enlarge the window to see more. Look closely at text, faces and motion.",
+    "영상 정보를 읽지 못했습니다.": "Couldn't read the video.",
+    # video_compress
+    "영상 정보 읽는 중": "Reading video info",
+    "1차 분석 중": "Analyzing (pass 1)",
+    "압축하는 중": "Compressing",
+    "화질 확인 중": "Checking quality",
+    "완료": "Done",
+    "영상 정보를 읽지 못했습니다(손상되었거나 영상이 아닌 파일).": "Couldn't read the video (damaged or not a video).",
+    "영상이 들어 있지 않은 파일입니다.": "This file has no video.",
+    "영상 길이를 알 수 없습니다.": "Unknown video length.",
+    "그래픽 카드 압축을 쓸 수 없어 일반 방식으로 압축합니다.": "Graphics card encoding unavailable; using the normal method.",
+    "이미 목표 용량보다 작은 영상입니다.": "The video is already smaller than the target.",
+    "목표 용량이 너무 작습니다. 이 길이의 영상은 최소 약 {mb}MB가 필요합니다.":
+        "Target too small. A video this long needs at least about {mb} MB.",
+    "목표 용량에 맞추려고 해상도를 {h}p로 낮췄습니다.": "Lowered resolution to {h}p to fit the target.",
+    "목표({mb}MB)보다 조금 큽니다. 목표를 조금 더 낮춰 다시 해 보세요.": "Slightly over the target ({mb} MB). Try a slightly lower target.",
+    "압축하지 못했습니다.": "Compression failed.",
+    "이미 잘 압축된 영상이라 더 줄이면 화질만 나빠집니다. 원본을 그대로 두었습니다.":
+        "Already well compressed; shrinking further would only hurt quality. The original was kept.",
+    "원본과 화질 차이가 눈에 띌 수 있습니다. [비교]로 확인해 보세요.": "The difference may be visible. Check with [Compare].",
+    "FFmpeg를 실행하지 못했습니다. 부품을 다시 설치해 주세요.": "Couldn't run FFmpeg. Please reinstall the component.",
+}

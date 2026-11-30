@@ -1,6 +1,6 @@
 """시작 창: 바탕화면·작업 표시줄 아이콘이나 트레이 아이콘을 누르면 '무엇을 할까요?'를 큰 버튼으로 묻는다.
 
-맨 위에 준퐁당 로고와 junjunT 도장, 오른쪽에 퐁당이. PDF 보기·편집과 영상 자르기·붙이기를 크게(주색 네모 아이콘 + 화살표), 그 아래 영상 받기(1.1)를 가로로 길게,
+맨 위에 준퐁당 로고와 junjunT 도장, 오른쪽에 퐁당이. PDF 보기·편집과 영상 자르기·붙이기를 크게(주색 네모 아이콘 + 화살표), 그 아래 영상 받기(1.1)·영상 용량 줄이기(1.2)를 가로 카드로,
 화면 녹화·캡처·클립보드 그림 저장·설정은 그 아래에 두고(준퐁당 추가: 클립보드 저장·변환 메뉴 열기·최근 결과), 누르면 이 창은 닫힌다.
 처음 열었을 때 어느 버튼도 골라진 것처럼 보이지 않게 하고(초점은 창에), 키보드로 옮기면 굵은 테두리로 보인다.
 """
@@ -40,6 +40,7 @@ class HomeWindow(QWidget):
     menu_requested = Signal()        # 변환 메뉴 열기(고정)
     recent_requested = Signal(str)   # 최근 결과 경로
     download_requested = Signal()    # 영상 받기(준퐁당 1.1)
+    compress_requested = Signal()    # 영상 용량 줄이기(준퐁당 1.2)
 
     RECENT_SHOWN = 5
 
@@ -102,8 +103,13 @@ class HomeWindow(QWidget):
         big.addWidget(self._big("scissors", tr("영상 자르기·붙이기"), tr("필요한 부분만 남기고 이어 붙이기"),
                                 self.video_requested))
         root.addLayout(big)
-        root.addWidget(self._wide("download", tr("영상 받기"), tr("유튜브·스레드·인스타그램 주소를 붙여 넣으면 MP4·MP3로 저장"),
+        wide = QHBoxLayout()
+        wide.setSpacing(16)
+        wide.addWidget(self._wide("download", tr("영상 받기"), tr("유튜브·스레드 → MP4·MP3"),
                                   self.download_requested))
+        wide.addWidget(self._wide("fmt-compress_balanced", tr("영상 용량 줄이기"), tr("화질은 지키고 용량만"),
+                                  self.compress_requested))
+        root.addLayout(wide)
 
         small = QGridLayout()
         small.setSpacing(12)
@@ -209,7 +215,7 @@ class HomeWindow(QWidget):
         texts = QVBoxLayout()
         texts.setSpacing(2)
         name = QLabel(title)
-        name.setFont(ui_font(22, QFont.Weight.Bold))
+        name.setFont(ui_font(19, QFont.Weight.Bold))
         texts.addWidget(name)
         desc = QLabel(sub)
         desc.setFont(ui_font(14))

@@ -15,7 +15,7 @@ JunPongdang — How to use (made by junjunT)
   PDF · Image · HWP · Word · Excel · PPT · Text · Zip · Edit · Size. Drop on the center to cancel.
 
 [Home window]
-  Click the tray icon: PDF view/edit, video trim/join, video download, screen recording,
+  Click the tray icon: PDF view/edit, video trim/join, video download, video shrinking, screen recording,
   screenshot, clipboard image to PNG, settings, and recent results.
 
 [Video download (new in 1.1)]
@@ -31,6 +31,12 @@ JunPongdang — How to use (made by junjunT)
   * Threads: only videos in public posts.
   Use only your own content, content you have permission for, or within classroom fair use.
   YouTube's Terms of Service do not allow downloading except via YouTube Premium.
+
+[Shrink video (new in 1.2)]
+  Makes videos smaller while keeping them looking the same (e.g. a 200 MB phone video → 70–100 MB).
+  Home window > Shrink video (or drop a video on the Size slot of the Q menu).
+  Modes: High quality / Balanced / Smallest / Target size. Result: 'name_small.mp4' next to the original.
+  [Compare] shows the same scenes side by side with a quality score. Uses the FFmpeg component (about 88 MB, once).
 
 [Screenshot / recording]
   Screenshot: Alt + `   Recording: Alt + Shift + `   Cancel: Esc or right-click

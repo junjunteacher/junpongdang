@@ -134,6 +134,7 @@ class TrayApp(QObject):
         self.editor = None  # PDF 보기·편집 창(처음 열 때 만든다)
         self.video_editor = None  # 영상 자르기·붙이기 창(열 때 만들고 닫으면 지운다)
         self.home = None  # 시작 창(무엇을 할까요?)
+        self.compressor = None  # 영상 용량 줄이기 창(1.2)
         self.downloader = None  # 영상 받기 창(처음 열 때 만든다. 닫아도 받는 중이면 숨겨 두고 계속 받는다)
         self._ipc = QLocalServer(self)  # 두 번째 실행이 넘겨준 PDF 경로를 받는다
         QLocalServer.removeServer(IPC_NAME)
@@ -237,6 +238,7 @@ class TrayApp(QObject):
         menu.addAction(menu_icon("camera"), f"{tr('화면 캡처')}\t{key}" if key else tr("화면 캡처"), self.start_capture)
         menu.addAction(menu_icon("clipboard"), tr("클립보드 그림을 파일로 저장"), self.save_clipboard_image)
         menu.addAction(menu_icon("download"), tr("영상 받기 (유튜브·스레드)"), self.open_downloader)
+        menu.addAction(menu_icon("fmt-compress_balanced"), tr("영상 용량 줄이기"), lambda: self.open_video_compressor())
         menu.addSeparator()
         menu.addAction(menu_icon("fmt-pdf"), tr("PDF 보기·편집"), lambda: self.open_editor())
         menu.addAction(menu_icon("scissors"), tr("영상 자르기·붙이기"), lambda: self.open_video_editor([]))
@@ -321,6 +323,15 @@ class TrayApp(QObject):
         if action == "edit_video":  # 영상 자르기·붙이기 창으로
             self.open_video_editor([Path(p) for p in paths])
             return
+        if action.startswith("compress_"):  # 영상은 '영상 용량 줄이기' 창으로, 나머지는 평소처럼
+            from .converter.video_edit import is_video
+            videos = [Path(p) for p in paths if is_video(Path(p))]
+            if videos:
+                from .converter.video_compress import ACTION_MODES
+                self.open_video_compressor(videos, ACTION_MODES.get(action))
+                paths = [p for p in paths if not is_video(Path(p))]
+                if not paths:
+                    return
         job = _Job(action, [Path(p) for p in paths], self.settings.options())
         job.setAutoDelete(False)
         # 람다가 아닌 이 객체(메인 스레드)의 메서드에 연결해야 Qt가 메인 스레드로 넘겨(queued) 실행한다.
@@ -517,6 +528,7 @@ class TrayApp(QObject):
             self.home.recent_requested.connect(self._open_recent)
             self.home.menu_requested.connect(self.overlay.show_pinned)
             self.home.download_requested.connect(self.open_downloader)
+            self.home.compress_requested.connect(lambda: self.open_video_compressor())
         self.home.show_front()
 
     # ---- 영상 받기(준퐁당 1.1): 유튜브·스레드·인스타그램·페이스북 → MP4·MP3 (ui/download_window.py) ----
@@ -530,6 +542,29 @@ class TrayApp(QObject):
             self.downloader.settings_changed.connect(self._save_settings_quietly)
             self.downloader.destroyed.connect(self._on_downloader_closed)
         self.downloader.show_front()
+
+    # ---- 영상 용량 줄이기(준퐁당 1.2): ui/compress_window.py ----
+    def open_video_compressor(self, paths: list[Path] | None = None, mode: str | None = None) -> None:
+        from .ui.compress_window import CompressWindow
+
+        if self.compressor is None:
+            self.compressor = CompressWindow(self.settings)
+            self.compressor.compressed.connect(self._on_compressed)
+            self.compressor.settings_changed.connect(self._save_settings_quietly)
+        if mode:
+            self.compressor.set_mode(mode)
+        if paths:
+            self.compressor.add_files(paths)
+        self.compressor.show_front()
+
+    def _on_compressed(self, paths: list) -> None:
+        files = [Path(p) for p in paths if p]
+        if not files:
+            return
+        self._last_output = files[0]
+        self._remember(*files)
+        if self.compressor is None or not self.compressor.isVisible():
+            self.notify(tr("영상 용량 줄이기 완료"), f"{files[0].name}\n" + tr("(클릭하면 저장 위치 열기)"))
 
     def _on_downloader_closed(self) -> None:
         self.downloader = None
@@ -652,7 +687,9 @@ class TrayApp(QObject):
 
     def _quit_now(self) -> None:
         if self.downloader is not None:
-            self.downloader.shutdown()  # 받는 중인 yt-dlp를 끝낸다(남아 돌지 않게)
+            self.downloader.shutdown()
+        if self.compressor is not None:
+            self.compressor.shutdown()  # 받는 중인 yt-dlp를 끝낸다(남아 돌지 않게)
         self.hook.stop()
         self.capture_hotkey.unregister()
         self.record_hotkey.unregister()

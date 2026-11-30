@@ -62,6 +62,12 @@ class Settings:
     dl_format: str = "mp4"
     dl_cookies: str = ""
     dl_insecure: bool = False
+    # 영상 용량 줄이기(준퐁당 1.2): 방식·목표 용량·해상도·형식·그래픽 카드
+    vc_mode: str = "balanced"
+    vc_target_mb: float = 100.0
+    vc_height: int = 0
+    vc_codec: str = "h264"
+    vc_fast: bool = False
 
     def options(self) -> Options:
         return Options(out_dir=Path(self.out_dir) if self.out_dir else None,
@@ -85,6 +91,17 @@ class Settings:
             self.dl_cookies = ""
         self.dl_dir = str(self.dl_dir or "")
         self.dl_insecure = bool(self.dl_insecure)
+        if self.vc_mode not in ("high", "balanced", "small", "target"):
+            self.vc_mode = "balanced"
+        try:
+            self.vc_target_mb = min(4000.0, max(1.0, float(self.vc_target_mb)))
+        except (TypeError, ValueError):
+            self.vc_target_mb = 100.0
+        if self.vc_height not in (0, 1080, 720, 480):
+            self.vc_height = 0
+        if self.vc_codec not in ("h264", "hevc"):
+            self.vc_codec = "h264"
+        self.vc_fast = bool(self.vc_fast)
         self.recent = [str(p) for p in self.recent if isinstance(p, str) and p][:RECENT_MAX] if isinstance(self.recent, list) else []
         return self
 

@@ -42,7 +42,7 @@ COMPONENTS = (
      "https://developer.hancom.com"),
     (tr("yt-dlp (처음 받을 때 내려받음)"), "Unlicense", tr("영상 받기"), "https://github.com/yt-dlp/yt-dlp"),
     (tr("Deno (처음 받을 때 내려받음)"), "MIT", tr("유튜브 영상 주소 해독(yt-dlp가 사용)"), "https://deno.com"),
-    (tr("FFmpeg 실행 파일 (처음 받을 때 내려받음)"), "GPL-3.0", tr("영상·소리 합치기, MP3 변환"),
+    (tr("FFmpeg 실행 파일 (처음 받을 때 내려받음)"), "GPL-3.0", tr("영상·소리 합치기, MP3 변환, 영상 용량 줄이기"),
      "https://github.com/yt-dlp/FFmpeg-Builds"),
     ("Pretendard", "SIL OFL 1.1", tr("글꼴"), "https://github.com/orioncactus/pretendard"),
     (tr("Lucide (일부 아이콘)"), "ISC", tr("아이콘"), "https://lucide.dev"),

@@ -77,9 +77,10 @@ ACCEPTS: dict[str, set[str]] = {
     "edit_video": {VIDEO},  # 영상 자르기·붙이기 창으로 연다
     "zip_pack": {ANY},      # 어떤 파일·폴더든 ZIP 하나로 묶는다(지원 형식이 아니어도)
     "zip_unpack": {ARCHIVE},  # ZIP을 같은 이름의 폴더로 푼다
-    "compress_high": {IMAGE, PDF, HWP},
-    "compress_balanced": {IMAGE, PDF, HWP},
-    "compress_max": {IMAGE, PDF, HWP},
+    # 영상은 변환 작업이 아니라 '영상 용량 줄이기' 창으로 연다(app.start_job, 준퐁당 1.2)
+    "compress_high": {IMAGE, PDF, HWP, VIDEO},
+    "compress_balanced": {IMAGE, PDF, HWP, VIDEO},
+    "compress_max": {IMAGE, PDF, HWP, VIDEO},
 }
 
 # 같은 형식으로의 변환은 의미 없음

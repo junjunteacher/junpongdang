@@ -118,5 +118,5 @@ EN = {
     "Deno (처음 받을 때 내려받음)": "Deno (downloaded on first use)",
     "FFmpeg 실행 파일 (처음 받을 때 내려받음)": "FFmpeg executables (downloaded on first use)",
     "유튜브 영상 주소 해독(yt-dlp가 사용)": "Decoding YouTube video URLs (used by yt-dlp)",
-    "영상·소리 합치기, MP3 변환": "Merging video·audio, MP3 conversion",
+    "영상·소리 합치기, MP3 변환, 영상 용량 줄이기": "Merging video·audio, MP3 conversion, video shrinking",
 }

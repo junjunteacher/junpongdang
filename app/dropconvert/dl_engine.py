@@ -43,7 +43,15 @@ def ytdlp_path() -> Path:
 
 
 def ffmpeg_dir() -> Path:
-    return engine_dir() / "ffmpeg"
+    override = os.environ.get("JUNPONGDANG_FFMPEG_DIR")  # 시험용(리눅스 FFmpeg)
+    return Path(override) if override else engine_dir() / "ffmpeg"
+
+
+def ffmpeg_exe(name: str = "ffmpeg") -> Path:
+    """ffmpeg / ffprobe 실행 파일 경로(Windows는 .exe)."""
+    d = ffmpeg_dir()
+    exe = d / f"{name}.exe"
+    return exe if exe.exists() or sys.platform == "win32" else d / name
 
 
 def deno_path() -> Path:
